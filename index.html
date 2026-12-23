@@ -2,11 +2,29 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <title>Redirigiendo a o-tolo.github.io/quiz</title>
   <script>
-    const destino ="https://o-tolo.github.io/quiz"
+    const esArchivoLocal = window.location.protocol === "file:";
+    const ruta =
+      esArchivoLocal ||
+      window.location.pathname === "/" ||
+      window.location.pathname === "/index.html"
+        ? "/quiz/"
+        : window.location.pathname;
+    const destino =
+      "https://o-tolo.github.io" +
+      ruta +
+      window.location.search +
+      window.location.hash;
     window.location.replace(destino);
   </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=https://o-tolo.github.io/quiz/">
+  </noscript>
 </head>
 <body>
+  <p>Redirigiendo a
+    <a href="https://o-tolo.github.io/quiz/">https://o-tolo.github.io/quiz/</a>...
+  </p>
 </body>
 </html>
